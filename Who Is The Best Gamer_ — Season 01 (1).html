@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHO IS THE BEST GAMER? // SEASON 01</title>
+  <style>
+    /* =====================================================================
+       RESET & DESIGN TOKENS (ZERO EXTERNAL DEPENDENCIES)
+       ===================================================================== */
+    :root {
+      --bg-void: #07080a;
+      --bg-surface: #0e1015;
+      --bg-panel: #14171f;
+      --bg-elevated: #1b1f2a;
+      --border-dim: #252b38;
+      --border-bright: #3c465c;
+      --text-main: #f5f7fa;
+      --text-muted: #8b95a7;
+      --text-dim: #556075;
+      --cyan: #00f0ff;
+      --cyan-glow: rgba(0, 240, 255, 0.25);
+      --lime: #b8ff00;
+      --lime-glow: rgba(184, 255, 0, 0.22);
+      --amber: #ffaa00;
+      --red: #ff2e55;
+      --font-display: Impact, 'Arial Narrow', 'Franklin Gothic Heavy', 'Franklin Gothic Medium', system-ui, sans-serif;
+      --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'Cascadia Code', 'Fira Code', 'Consolas', 'Courier New', monospace;
+      --chamfer: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      --chamfer-sm: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Subtle animated SVG film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-void); }
+    ::-webkit-scrollbar-thumb { background: var(--border-bright); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography Utilities */
+    .font-display {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 0.92;
+    }
+    .font-mono {
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+    }
+    .text-cyan { color: var(--cyan); }
+    .text-lime { color: var(--lime); }
+    .text-muted { color: var(--text-muted); }
+
+    /* =====================================================================
+       BUTTONS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      clip-path: var(--chamfer-sm);
+      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+      position: relative;
+      user-select: none;
+    }
+    .btn:active { transform: translateY(1px) scale(0.98); }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #040608;
+      box-shadow: 0 0 24px var(--cyan-glow);
+    }
+    .btn-cyan:hover {
+      background: #ffffff;
+      box-shadow: 0 0 34px rgba(0, 240, 255, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: #050803;
+      box-shadow: 0 0 24px var(--lime-glow);
+    }
+    .btn-lime:hover {
+      background: #d8ff66;
+      box-shadow: 0 0 34px rgba(184, 255, 0, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(20, 23, 31, 0.8);
+      color: var(--text-main);
+      border-color: var(--border-bright);
+    }
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border-color: rgba(255, 46, 85, 0.45);
+    }
+    .btn-danger:hover {
+      background: rgba(255, 46, 85, 0.14);
+      border-color: var(--red);
+    }
+
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       1. STICKY MINIMAL HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(7, 8, 10, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+    .brand-tag {
+      display: inline-block;
+      width: 10px;
+      height: 22px;
+      background: linear-gradient(180deg, var(--cyan), var(--lime));
+      transform: skewX(-18deg);
+    }
+    .brand span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+      position: relative;
+      padding: 6px 0;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--cyan);
+      transition: width 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text-main); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    /* =====================================================================
+       2. CINEMATIC HERO SECTION
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-dim);
+      background: radial-gradient(circle at 75% 30%, rgba(0, 240, 255, 0.12), transparent 50%),
+                  radial-gradient(circle at 20% 80%, rgba(184, 255, 0, 0.08), transparent 45%),
+                  var(--bg-void);
+    }
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,8,10,0.4) 0%, rgba(7,8,10,0.2) 50%, rgba(7,8,10,0.92) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 0 90px;
+      max-width: 1080px;
+    }
+    .hero-overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--cyan);
+      letter-spacing: 0.18em;
+      margin-bottom: 22px;
+      padding: 6px 14px;
+      border-left: 3px solid var(--lime);
+      background: rgba(14, 16, 21, 0.78);
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.6rem, 9.5vw, 8.2rem);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      color: var(--text-main);
+      margin-bottom: 26px;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.8);
+    }
+    .hero-title .accent-line {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--cyan);
+      display: block;
+    }
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      color: var(--lime);
+      letter-spacing: 0.18em;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .hero-sub {
+      max-width: 580px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      border-left: 1px solid var(--border-bright);
+      padding-left: 18px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 180px));
+      gap: 1px;
+      background: var(--border-dim);
+      border: 1px solid var(--border-dim);
+      max-width: 720px;
+    }
+    .telemetry-cell {
+      background: rgba(14, 16, 21, 0.88);
+      padding: 14px 18px;
+    }
+    .telemetry-val {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--text-main);
+    }
+    .telemetry-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       SECTION HEADERS & LAYOUT
+       ===================================================================== */
+    .section {
+      padding: 100px 0;
+      position: relative;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .section-alt {
+      background: var(--bg-surface);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 48px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-dim);
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-kicker::before {
+      content: '';
+      width: 24px;
+      height: 2px;
+      background: var(--lime);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-align: right;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       3. CINEMATIC 12-SECOND TEASER PLAYER
+       ===================================================================== */
+    .teaser-shell {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      padding: 12px;
+      clip-path: var(--chamfer);
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+    }
+    .teaser-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #040507;
+      overflow: hidden;
+      border: 1px solid var(--border-dim);
+    }
+    #teaserCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .teaser-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: rgba(245, 247, 250, 0.75);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+    .rec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--lime);
+    }
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .teaser-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 10px 6px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-bright);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .scrub-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .scrub-bar {
+      flex: 1;
+      height: 8px;
+      background: #07080a;
+      border: 1px solid var(--border-dim);
+      position: relative;
+      cursor: pointer;
+    }
+    .scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--lime));
+      position: relative;
+    }
+    .scrub-markers {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      pointer-events: none;
+    }
+    .scrub-markers span {
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .timecode {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      min-width: 96px;
+      text-align: right;
+    }
+
+    /* =====================================================================
+       4. FIVE COMPETITION CATEGORIES
+       ===================================================================== */
+    .games-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .game-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      position: relative;
+      overflow: hidden;
+      clip-path: var(--chamfer);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .game-card:hover {
+      border-color: var(--cyan);
+      transform: translateX(4px);
+    }
+    .game-card.reverse {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+    .game-card.reverse .game-visual { order: -1; }
+    .game-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: -22px;
+      right: 18px;
+      font-family: var(--font-display);
+      font-size: 10rem;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.035);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .game-info {
+      padding: 36px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .game-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .game-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      padding: 4px 10px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+    .game-badge.lime {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(184, 255, 0, 0.08);
+    }
+    .game-pts {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+    .game-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 0.94;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+    .game-title span { color: var(--lime); }
+
+    .challenges-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .challenge-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      border-left: 3px solid var(--cyan);
+      padding: 16px;
+    }
+    .challenge-box.alt {
+      border-left-color: var(--lime);
+    }
+    .challenge-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cyan);
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+    .challenge-box.alt .challenge-label { color: var(--lime); }
+    .challenge-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .challenge-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .alt-games-bar {
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: rgba(7, 8, 10, 0.7);
+      border: 1px dashed var(--border-bright);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+    .alt-games-bar strong { color: var(--text-main); }
+
+    .game-visual {
+      background: #080a0e;
+      border-left: 1px solid var(--border-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-card.reverse .game-visual {
+      border-left: none;
+      border-right: 1px solid var(--border-dim);
+    }
+    .game-visual svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.18));
+      transition: transform 0.35s ease;
+    }
+    .game-card:hover .game-visual svg {
+      transform: scale(1.04);
+    }
+
+    /* =====================================================================
+       5. SCORING SECTION
+       ===================================================================== */
+    .scoring-controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .toggle-btn {
+      padding: 10px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 1px solid var(--border-dim);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .toggle-btn.active {
+      background: var(--cyan);
+      color: #05070a;
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+    .scoring-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .score-tier {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 26px 22px;
+      clip-path: var(--chamfer-sm);
+      position: relative;
+    }
+    .score-tier.first { border-top: 3px solid var(--lime); }
+    .score-tier.second { border-top: 3px solid var(--cyan); }
+    .score-tier.third { border-top: 3px solid var(--text-main); }
+    .score-tier.fourth { border-top: 3px solid var(--border-bright); }
+    .score-tier.disabled { opacity: 0.3; }
+    .tier-rank {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      margin-bottom: 8px;
+    }
+    .tier-pts {
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      line-height: 1;
+      color: var(--text-main);
+    }
+    .score-tier.first .tier-pts { color: var(--lime); }
+    .score-tier.second .tier-pts { color: var(--cyan); }
+    .tier-unit {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .scoring-notes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .note-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dim);
+      padding: 20px 24px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .note-box strong {
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--cyan);
+    }
+
+    /* =====================================================================
+       6. EDITABLE PLAYER LINEUP
+       ===================================================================== */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .player-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      padding: 22px;
+      clip-path: var(--chamfer-sm);
+      position: relative;
+    }
+    .player-card.hidden-slot {
+      display: none;
+    }
+    .player-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      padding: 3px 8px;
+      margin-bottom: 12px;
+      color: #05070a;
+      font-weight: 700;
+    }
+    .player-input {
+      width: 100%;
+      background: var(--bg-void);
+      border: 1px solid var(--border-bright);
+      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .player-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+    .player-hint {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      margin-top: 8px;
+      letter-spacing: 0.1em;
+    }
+    .local-notice {
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      padding: 10px 14px;
+      border-left: 3px solid var(--amber);
+      background: rgba(255, 170, 0, 0.06);
+    }
+
+    /* =====================================================================
+       7. LEADERBOARD & PLACEMENT MATRIX
+       ===================================================================== */
+    .leaderboard-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-dim);
+      background: var(--bg-panel);
+      margin-bottom: 42px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      background: var(--bg-void);
+      text-transform: uppercase;
+    }
+    td.num, th.num {
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+    tbody tr {
+      transition: background 0.15s ease;
+    }
+    tbody tr:hover {
+      background: rgba(0, 240, 255, 0.04);
+    }
+    tbody tr.rank-1 {
+      background: linear-gradient(90deg, rgba(184, 255, 0, 0.12), transparent 60%);
+    }
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+    }
+    .rank-1 .rank-pill {
+      background: var(--lime);
+      color: #050803;
+      border-color: var(--lime);
+    }
+    .rank-2 .rank-pill {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .lb-player-name {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .total-cell {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--cyan);
+    }
+    .rank-1 .total-cell { color: var(--lime); }
+    .prog-bar {
+      width: 110px;
+      height: 6px;
+      background: var(--bg-void);
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--lime));
+      transition: width 0.35s ease;
+    }
+
+    /* Placement Matrix */
+    .matrix-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    .matrix-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .place-select {
+      width: 100%;
+      min-width: 82px;
+      background: var(--bg-void);
+      color: var(--text-main);
+      border: 1px solid var(--border-bright);
+      padding: 7px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .place-select:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+    .split-pts {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--lime);
+      margin-top: 3px;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       8. DRAMATIC CHALLENGE INVITATION
+       ===================================================================== */
+    .invite-section {
+      padding: 130px 0 110px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.14), transparent 55%),
+                  var(--bg-void);
+    }
+    .invite-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--lime);
+      letter-spacing: 0.24em;
+      margin-bottom: 18px;
+    }
+    .invite-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7.5vw, 6.4rem);
+      line-height: 0.9;
+      max-width: 980px;
+      margin: 0 auto 28px;
+      text-transform: uppercase;
+    }
+    .invite-headline span { color: var(--cyan); }
+    .invite-preview {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-bright);
+      padding: 18px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: left;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-dim);
+      background: #050608;
+      padding: 28px 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--bg-panel);
+      border: 1px solid var(--lime);
+      border-left: 4px solid var(--lime);
+      color: var(--text-main);
+      padding: 14px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      z-index: 10000;
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .game-card, .game-card.reverse { grid-template-columns: 1fr; }
+      .game-card.reverse .game-visual { order: 0; }
+      .game-visual { border-left: none !important; border-right: none !important; border-top: 1px solid var(--border-dim); }
+      .lineup-grid { grid-template-columns: repeat(2, 1fr); }
+      .scoring-grid { grid-template-columns: repeat(2, 1fr); }
+      .scoring-notes { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        flex-direction: column;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border-bright);
+        gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: inline-block; }
+      .hero-telemetry { grid-template-columns: repeat(2, 1fr); }
+      .challenges-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .lineup-grid { grid-template-columns: 1fr; }
+      .scoring-grid { grid-template-columns: 1fr; }
+      .game-info { padding: 24px; }
+      .container { padding: 0 16px; }
+      .header-actions .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. STICKY MINIMAL HEADER
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-tag"></span>
+        WTBG <span>// S01</span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#teaser">TEASER</a></li>
+          <li><a href="#games">GAMES</a></li>
+          <li><a href="#scoring">SCORING</a></li>
+          <li><a href="#lineup">LINEUP</a></li>
+          <li><a href="#leaderboard">LEADERBOARD</a></li>
+          <li><a href="#invite">INVITE</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="#leaderboard" class="btn btn-cyan btn-sm">LEADERBOARD</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. CINEMATIC HERO SECTION
+       ===================================================================== -->
+  <section id="hero" class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-vignette"></div>
+    <div class="container hero-content">
+      <div class="hero-overline">THE ULTIMATE GAMER CHAMPIONSHIP — SEASON 01</div>
+      <h1 class="hero-title">
+        WHO IS THE
+        <span class="accent-line">BEST GAMER?</span>
+      </h1>
+      <div class="hero-tagline">4 PLAYERS. 5 GENRES. 10 CHALLENGES. 1 CHAMPION.</div>
+      <p class="hero-sub">
+        Four friends have been competing casually for years. Now it gets settled permanently across five genres, ten high-stakes challenges, and one official championship leaderboard.
+      </p>
+      <div class="hero-ctas">
+        <button class="btn btn-cyan" id="heroPlayTeaserBtn">PLAY TEASER</button>
+        <a href="#leaderboard" class="btn btn-outline">ENTER LEADERBOARD</a>
+      </div>
+      <div class="hero-telemetry">
+        <div class="telemetry-cell">
+          <div class="telemetry-val text-cyan">04</div>
+          <div class="telemetry-lbl">CONTENDERS</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val">05</div>
+          <div class="telemetry-lbl">GENRES</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val">10</div>
+          <div class="telemetry-lbl">CHALLENGES</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-val text-lime">500</div>
+          <div class="telemetry-lbl">MAX POINTS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CINEMATIC 12-SECOND ESPORTS TEASER (HTML5 CANVAS)
+       ===================================================================== -->
+  <section id="teaser" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">BROADCAST FEED // OFFLINE RENDER</div>
+          <h2 class="section-title">OFFICIAL TEASER</h2>
+        </div>
+        <div class="section-meta">12.0 SEC // 16:9 // 60 FPS CANVAS</div>
+      </div>
+
+      <div class="teaser-shell reveal" id="teaserContainer">
+        <div class="teaser-viewport">
+          <canvas id="teaserCanvas"></canvas>
+          <div class="teaser-hud-top">
+            <span class="rec-badge"><span class="rec-dot"></span> WTBG BROADCAST</span>
+            <span id="teaserSceneLabel">SCENE 01 // INTRO</span>
+          </div>
+        </div>
+        <div class="teaser-controls">
+          <button class="ctrl-btn" id="teaserPlayPauseBtn">PLAY</button>
+          <button class="ctrl-btn" id="teaserReplayBtn">REPLAY</button>
+          <div class="scrub-wrap">
+            <div class="scrub-bar" id="teaserScrubBar" title="Click to seek">
+              <div class="scrub-fill" id="teaserScrubFill"></div>
+              <div class="scrub-markers">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="timecode" id="teaserTimecode">00:00 / 00:12</div>
+          </div>
+          <button class="ctrl-btn" id="teaserFullscreenBtn">FULLSCREEN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. FIVE COMPETITION CATEGORIES
+       ===================================================================== -->
+  <section id="games" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">TOURNAMENT DISCIPLINES</div>
+          <h2 class="section-title">THE 5 CATEGORIES</h2>
+        </div>
+        <div class="section-meta">2 CHALLENGES PER GAME // 100 PTS EACH</div>
+      </div>
+
+      <div class="games-stack">
+        <!-- 01: TETRIS -->
+        <article class="game-card reveal" data-num="01">
+          <div class="game-info">
+            <div>
+              <div class="game-top-bar">
+                <span class="game-badge">01 // PUZZLE</span>
+                <span class="game-pts">2 CHALLENGES // 100 PTS TOTAL</span>
+              </div>
+              <h3 class="game-title">TETRIS <span>PROTOCOL</span></h3>
+              <div class="challenges-grid">
+                <div class="challenge-box">
+                  <div class="challenge-label">CHALLENGE 01A // 50 PTS</div>
+                  <div class="challenge-name">HIGH SCORE</div>
+                  <p class="challenge-desc">3 attempts per player. Best single score counts toward standings.</p>
+                </div>
+                <div class="challenge-box alt">
+                  <div class="challenge-label">CHALLENGE 01B // 50 PTS</div>
+                  <div class="challenge-name">VERSUS KNOCKOUT</div>
+                  <p class="challenge-desc">Last player standing takes the crown. Elimination order determines points.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="game-visual">
+            <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Tetris Geometric Art">
+              <rect x="20" y="10" width="280" height="200" fill="#0d1016" stroke="#252b38" stroke-width="2"/>
+              <g stroke="#1b2230" stroke-width="1">
+                <line x1="60" y1="10" x2="60" y2="210"/><line x1="100" y1="10" x2="100" y2="210"/>
+                <line x1="140" y1="10" x2="140" y2="210"/><line x1="180" y1="10" x2="180" y2="210"/>
+                <line x1="220" y1="10" x2="220" y2="210"/><line x1="260" y1="10" x2="260" y2="210"/>
+                <line x1="20" y1="50" x2="300" y2="50"/><line x1="20" y1="90" x2="300" y2="90"/>
+                <line x1="20" y1="130" x2="300" y2="130"/><line x1="20" y1="170" x2="300" y2="170"/>
+              </g>
+              <rect x="62" y="172" width="36" height="36" fill="#00f0ff"/>
+              <rect x="102" y="172" width="36" height="36" fill="#00f0ff"/>
+              <rect x="142" y="172" width="36" height="36" fill="#00f0ff"/>
+              <rect x="182" y="172" width="36" height="36" fill="#b8ff00"/>
+              <rect x="182" y="132" width="36" height="36" fill="#b8ff00"/>
+              <rect x="222" y="132" width="36" height="36" fill="#b8ff00"/>
+              <rect x="142" y="132" width="36" height="36" fill="#00f0ff" opacity="0.7"/>
+              <rect x="102" y="52" width="36" height="36" fill="#f5f7fa"/>
+              <rect x="142" y="52" width="36" height="36" fill="#f5f7fa"/>
+              <rect x="182" y="52" width="36" height="36" fill="#f5f7fa"/>
+              <rect x="142" y="92" width="36" height="36" fill="#f5f7fa"/>
+              <line x1="20" y1="190" x2="300" y2="190" stroke="#b8ff00" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 02: FORMULA RACING SIM -->
+        <article class="game-card reverse reveal" data-num="02">
+          <div class="game-info">
+            <div>
+              <div class="game-top-bar">
+                <span class="game-badge lime">02 // RACING</span>
+                <span class="game-pts">2 CHALLENGES // 100 PTS TOTAL</span>
+              </div>
+              <h3 class="game-title">FORMULA <span>SIMULATOR</span></h3>
+              <div class="challenges-grid">
+                <div class="challenge-box">
+                  <div class="challenge-label">CHALLENGE 02A // 50 PTS</div>
+                  <div class="challenge-name">QUALIFYING</div>
+                  <p class="challenge-desc">Three timed flying laps per driver. Fastest single lap time locks in points.</p>
+                </div>
+                <div class="challenge-box alt">
+                  <div class="challenge-label">CHALLENGE 02B // 50 PTS</div>
+                  <div class="challenge-name">GRAND PRIX</div>
+                  <p class="challenge-desc">Identical track, car setup, and weather conditions. Final race position counts.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="game-visual">
+            <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Formula Racing Art">
+              <path d="M10 190 L120 40 L200 40 L310 190 Z" fill="#10141c" stroke="#2a3242" stroke-width="2"/>
+              <line x1="160" y1="40" x2="160" y2="190" stroke="#b8ff00" stroke-width="3" stroke-dasharray="14 10"/>
+              <path d="M10 190 L120 40" stroke="#00f0ff" stroke-width="4"/>
+              <path d="M310 190 L200 40" stroke="#00f0ff" stroke-width="4"/>
+              <polygon points="160,92 140,152 180,152" fill="#f5f7fa"/>
+              <rect x="128" y="142" width="64" height="12" fill="#00f0ff"/>
+              <rect x="144" y="106" width="32" height="6" fill="#b8ff00"/>
+              <line x1="30" y1="70" x2="110" y2="70" stroke="#00f0ff" stroke-width="2" opacity="0.6"/>
+              <line x1="22" y1="95" x2="90" y2="95" stroke="#b8ff00" stroke-width="2" opacity="0.6"/>
+              <line x1="210" y1="70" x2="290" y2="70" stroke="#00f0ff" stroke-width="2" opacity="0.6"/>
+              <text x="160" y="210" fill="#8b95a7" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="3">312 KM/H // DRS OPEN</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 03: CS 1.6 -->
+        <article class="game-card reveal" data-num="03">
+          <div class="game-info">
+            <div>
+              <div class="game-top-bar">
+                <span class="game-badge">03 // SHOOTER</span>
+                <span class="game-pts">2 CHALLENGES // 100 PTS TOTAL</span>
+              </div>
+              <h3 class="game-title">COUNTER-STRIKE <span>1.6</span></h3>
+              <div class="challenges-grid">
+                <div class="challenge-box">
+                  <div class="challenge-label">CHALLENGE 03A // 50 PTS</div>
+                  <div class="challenge-name">1V1 ROUND ROBIN</div>
+                  <p class="challenge-desc">Six total duels across four players. Everyone faces every rival head-to-head.</p>
+                </div>
+                <div class="challenge-box alt">
+                  <div class="challenge-label">CHALLENGE 03B // 50 PTS</div>
+                  <div class="challenge-name">2V2 ROTATION</div>
+                  <p class="challenge-desc">AB vs CD, AC vs BD, AD vs BC. Individual points come from combined team wins.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="game-visual">
+            <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Tactical Crosshair Art">
+              <circle cx="160" cy="110" r="78" fill="none" stroke="#252b38" stroke-width="2"/>
+              <circle cx="160" cy="110" r="52" fill="none" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="10 6"/>
+              <circle cx="160" cy="110" r="6" fill="#b8ff00"/>
+              <line x1="160" y1="18" x2="160" y2="80" stroke="#00f0ff" stroke-width="3"/>
+              <line x1="160" y1="140" x2="160" y2="202" stroke="#00f0ff" stroke-width="3"/>
+              <line x1="68" y1="110" x2="130" y2="110" stroke="#00f0ff" stroke-width="3"/>
+              <line x1="190" y1="110" x2="252" y2="110" stroke="#00f0ff" stroke-width="3"/>
+              <line x1="138" y1="88" x2="148" y2="98" stroke="#b8ff00" stroke-width="2.5"/>
+              <line x1="182" y1="88" x2="172" y2="98" stroke="#b8ff00" stroke-width="2.5"/>
+              <line x1="138" y1="132" x2="148" y2="122" stroke="#b8ff00" stroke-width="2.5"/>
+              <line x1="182" y1="132" x2="172" y2="122" stroke="#b8ff00" stroke-width="2.5"/>
+              <text x="160" y="212" fill="#8b95a7" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="3">AIM_MAP // LOCKED</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 04: HOLD THE CHEESE (PLATFORMER) -->
+        <article class="game-card reverse reveal" data-num="04" style="border-color: rgba(184, 255, 0, 0.45);">
+          <div class="game-info">
+            <div>
+              <div class="game-top-bar">
+                <span class="game-badge lime">04 // PLATFORMER — EXTENDED FORMAT</span>
+                <span class="game-pts">MAIN EVENT // 100 PTS TOTAL</span>
+              </div>
+              <h3 class="game-title">HOLD THE <span>CHEESE</span></h3>
+              <div class="challenges-grid">
+                <div class="challenge-box">
+                  <div class="challenge-label">CHALLENGE 04A // 50 PTS</div>
+                  <div class="challenge-name">SOLO TIME TRIAL</div>
+                  <p class="challenge-desc">Best time across 3 attempts. Master checkpoints and optimal routes.</p>
+                </div>
+                <div class="challenge-box alt">
+                  <div class="challenge-label">CHALLENGE 04B // 50 PTS</div>
+                  <div class="challenge-name">MULTIPLAYER RACE</div>
+                  <p class="challenge-desc">All four players compete simultaneously in an extended head-to-head race.</p>
+                </div>
+              </div>
+              <div class="alt-games-bar" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-color: rgba(184,255,0,0.4);">
+                <span><strong>BROWSER GAME // HYPERSCRAP:</strong> Supports 1–4 players, checkpoints &amp; multiple routes.</span>
+                <button type="button" class="btn btn-lime btn-sm" id="playHoldTheCheeseBtn">PLAY HOLD THE CHEESE</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-visual">
+            <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Hold The Cheese Platformer Art">
+              <rect x="20" y="170" width="80" height="16" fill="#252b38"/>
+              <rect x="120" y="130" width="70" height="16" fill="#00f0ff"/>
+              <rect x="210" y="88" width="88" height="16" fill="#b8ff00"/>
+              <path d="M55 166 Q 90 95, 145 126 Q 180 60, 240 84" fill="none" stroke="#f5f7fa" stroke-width="3" stroke-dasharray="6 5"/>
+              <polygon points="246,84 282,84 274,56" fill="#ffaa00" stroke="#f5f7fa" stroke-width="1.5"/>
+              <circle cx="268" cy="72" r="3.5" fill="#07080a"/>
+              <circle cx="259" cy="77" r="2.5" fill="#07080a"/>
+              <circle cx="55" cy="160" r="8" fill="#00f0ff"/>
+              <text x="160" y="212" fill="#b8ff00" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="3">HYPERSCRAP // 1-4P RACE</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 05: WILDCARD (TBA) -->
+        <article class="game-card reveal" data-num="05" style="border-style: dashed; border-color: rgba(255, 46, 85, 0.55);">
+          <div class="game-info">
+            <div>
+              <div class="game-top-bar">
+                <span class="game-badge" style="border-color: var(--red); color: var(--red); background: rgba(255, 46, 85, 0.08);">05 // WILDCARD — CLASSIFIED</span>
+                <span class="game-pts">RANDOM // 100 PTS TOTAL</span>
+              </div>
+              <h3 class="game-title">MYSTERY <span style="color: var(--red);">TBA</span></h3>
+              <div class="challenges-grid">
+                <div class="challenge-box" style="border-left-color: var(--red);">
+                  <div class="challenge-label" style="color: var(--red);">CHALLENGE 05A // 50 PTS</div>
+                  <div class="challenge-name">CLASSIFIED</div>
+                  <p class="challenge-desc">Random to be announced on reveal night. Format locked until the final draw.</p>
+                </div>
+                <div class="challenge-box alt" style="border-left-color: var(--amber);">
+                  <div class="challenge-label" style="color: var(--amber);">CHALLENGE 05B // 50 PTS</div>
+                  <div class="challenge-name">TO BE ANNOUNCED</div>
+                  <p class="challenge-desc">Mystery ruleset revealed live. Adaptability decides the ultimate champion.</p>
+                </div>
+              </div>
+              <div class="alt-games-bar" style="border-color: rgba(255,46,85,0.4);">
+                <strong>STATUS:</strong> RANDOM TO BE ANNOUNCED // REVEAL NIGHT LOCK
+              </div>
+            </div>
+          </div>
+          <div class="game-visual">
+            <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" aria-label="Classified Wildcard Art">
+              <rect x="24" y="24" width="272" height="172" fill="#0d1016" stroke="#ff2e55" stroke-width="2" stroke-dasharray="10 6"/>
+              <polygon points="160,44 218,144 102,144" fill="none" stroke="#ffaa00" stroke-width="3"/>
+              <text x="160" y="130" fill="#f5f7fa" font-family="Impact, sans-serif" font-size="76" text-anchor="middle">?</text>
+              <line x1="40" y1="168" x2="280" y2="168" stroke="#ff2e55" stroke-width="2" stroke-dasharray="6 4"/>
+              <text x="160" y="212" fill="#ff2e55" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="3">CLASSIFIED // TBA</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. CHAMPIONSHIP SCORING SECTION
+       ===================================================================== -->
+  <section id="scoring" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">POINTS SYSTEM</div>
+          <h2 class="section-title">CHAMPIONSHIP SCORING</h2>
+        </div>
+        <div class="section-meta">10 CHALLENGES // 500 MAX POINTS</div>
+      </div>
+
+      <div class="scoring-controls reveal">
+        <button class="toggle-btn active" id="scoreView4Btn">4-PLAYER SCORING (50 / 35 / 20 / 10)</button>
+        <button class="toggle-btn" id="scoreView3Btn">3-PLAYER SCORING (50 / 35 / 20)</button>
+      </div>
+
+      <div class="scoring-grid reveal">
+        <div class="score-tier first">
+          <div class="tier-rank">1ST PLACE</div>
+          <div class="tier-pts">50</div>
+          <div class="tier-unit">PTS / CHALLENGE</div>
+        </div>
+        <div class="score-tier second">
+          <div class="tier-rank">2ND PLACE</div>
+          <div class="tier-pts">35</div>
+          <div class="tier-unit">PTS / CHALLENGE</div>
+        </div>
+        <div class="score-tier third">
+          <div class="tier-rank">3RD PLACE</div>
+          <div class="tier-pts">20</div>
+          <div class="tier-unit">PTS / CHALLENGE</div>
+        </div>
+        <div class="score-tier fourth" id="tierFourth">
+          <div class="tier-rank">4TH PLACE</div>
+          <div class="tier-pts">10</div>
+          <div class="tier-unit">PTS / CHALLENGE</div>
+        </div>
+      </div>
+
+      <div class="scoring-notes reveal">
+        <div class="note-box">
+          <strong>TOTAL SCORE STRUCTURE</strong>
+          Every game contains two challenges worth 50 points each (100 points per game). With five games and ten total challenges, the maximum possible championship score is <strong>500 points</strong>.
+        </div>
+        <div class="note-box">
+          <strong>FAIR TIE-SPLITTING RULE</strong>
+          If players tie for a position, they split the combined points of the occupied ranks equally. Example: a two-way tie for 1st splits (50 + 35) / 2 = <strong>42.5 pts each</strong>, and the next player receives 3rd-place points (20 pts).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. EDITABLE PLAYER LINEUP
+       ===================================================================== -->
+  <section id="lineup" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">ROSTER CONFIGURATION</div>
+          <h2 class="section-title">PLAYER LINEUP</h2>
+        </div>
+        <div class="section-meta">AUTO-SAVED LOCALLY</div>
+      </div>
+
+      <div class="scoring-controls reveal">
+        <button class="toggle-btn active" id="mode4Btn">4 PLAYERS</button>
+        <button class="toggle-btn" id="mode3Btn">3 PLAYERS</button>
+      </div>
+
+      <div class="lineup-grid reveal" id="lineupGrid">
+        <div class="player-card" data-player-idx="0">
+          <span class="player-tag" style="background: var(--cyan);">SLOT A // P01</span>
+          <input type="text" class="player-input" data-player-input="0" maxlength="16" placeholder="PLAYER 01">
+          <div class="player-hint">EDITABLE CALLSIGN</div>
+        </div>
+        <div class="player-card" data-player-idx="1">
+          <span class="player-tag" style="background: var(--lime);">SLOT B // P02</span>
+          <input type="text" class="player-input" data-player-input="1" maxlength="16" placeholder="PLAYER 02">
+          <div class="player-hint">EDITABLE CALLSIGN</div>
+        </div>
+        <div class="player-card" data-player-idx="2">
+          <span class="player-tag" style="background: #f5f7fa;">SLOT C // P03</span>
+          <input type="text" class="player-input" data-player-input="2" maxlength="16" placeholder="PLAYER 03">
+          <div class="player-hint">EDITABLE CALLSIGN</div>
+        </div>
+        <div class="player-card" data-player-idx="3" id="playerSlot4">
+          <span class="player-tag" style="background: var(--amber);">SLOT D // P04</span>
+          <input type="text" class="player-input" data-player-input="3" maxlength="16" placeholder="PLAYER 04">
+          <div class="player-hint">EDITABLE CALLSIGN</div>
+        </div>
+      </div>
+
+      <div class="local-notice reveal">
+        LOCAL STORAGE NOTICE: Player names and championship scores are saved strictly inside this browser via localStorage. No backend server or live cross-browser sync is used.
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. LEADERBOARD & PLACEMENT MATRIX
+       ===================================================================== -->
+  <section id="leaderboard" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">LIVE STANDINGS</div>
+          <h2 class="section-title">CHAMPIONSHIP LEADERBOARD</h2>
+        </div>
+        <div class="section-meta">AUTOMATIC TIE-SPLITTING MATH</div>
+      </div>
+
+      <div class="leaderboard-toolbar reveal">
+        <div class="font-mono text-muted" style="font-size: 0.78rem; letter-spacing: 0.1em;">
+          RANKED BY TOTAL POINTS (MAX 500)
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="loadSampleBtn">LOAD SAMPLE SCORES</button>
+          <button class="btn btn-danger btn-sm" id="resetDataBtn">RESET ALL DATA</button>
+        </div>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table id="standingsTable">
+          <thead>
+            <tr>
+              <th style="width: 70px;">RANK</th>
+              <th>PLAYER</th>
+              <th class="num">TETRIS</th>
+              <th class="num">F1 SIM</th>
+              <th class="num">CS 1.6</th>
+              <th class="num">HOLD CHEESE</th>
+              <th class="num">WILDCARD</th>
+              <th class="num">TOTAL / 500</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="reveal">
+        <h3 class="matrix-title">EDIT CHALLENGE PLACEMENTS</h3>
+        <p class="matrix-sub">Select each player's finishing position (1st–4th) per challenge. Shared positions automatically calculate fair split points.</p>
+        <div class="table-wrap">
+          <table id="matrixTable">
+            <thead id="matrixHead"></thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. DRAMATIC CHALLENGE INVITATION
+       ===================================================================== -->
+  <section id="invite" class="invite-section">
+    <div class="container reveal">
+      <div class="invite-kicker">SEASON 01 // OFFICIAL CALLOUT</div>
+      <h2 class="invite-headline">ONLY ONE GETS THE CROWN. <span>ARE YOU IN?</span></h2>
+      <div class="invite-preview" id="invitePreview"></div>
+      <button class="btn btn-lime" id="copyInviteBtn">COPY INVITATION MESSAGE</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>WHO IS THE BEST GAMER? // SEASON 01</span>
+      <span>LOCAL BROWSER STORAGE ACTIVE // NO BACKEND REQUIRED</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+         CONSTANTS & STATE
+         =================================================================== */
+      const STORAGE_KEY = 'wtbg_s01_state_v1';
+      const POINTS_4 = [50, 35, 20, 10];
+      const POINTS_3 = [50, 35, 20];
+
+      const CHALLENGES = [
+        { id: '01A', gameIdx: 0, label: '01A // TETRIS — HIGH SCORE (3 ATTEMPTS)' },
+        { id: '01B', gameIdx: 0, label: '01B // TETRIS — VERSUS KNOCKOUT' },
+        { id: '02A', gameIdx: 1, label: '02A // FORMULA RACING — QUALIFYING (3 LAPS)' },
+        { id: '02B', gameIdx: 1, label: '02B // FORMULA RACING — GRAND PRIX' },
+        { id: '03A', gameIdx: 2, label: '03A // CS 1.6 — 1V1 ROUND ROBIN (6 MATCHES)' },
+        { id: '03B', gameIdx: 2, label: '03B // CS 1.6 — 2V2 ROTATION (3 COMBOS)' },
+        { id: '04A', gameIdx: 3, label: '04A // HOLD THE CHEESE — SOLO TIME TRIAL (3 ATTEMPTS)' },
+        { id: '04B', gameIdx: 3, label: '04B // HOLD THE CHEESE — MULTIPLAYER RACE (EXTENDED)' },
+        { id: '05A', gameIdx: 4, label: '05A // WILDCARD — TBA CHALLENGE A' },
+        { id: '05B', gameIdx: 4, label: '05B // WILDCARD — TBA CHALLENGE B' }
+      ];
+
+      function createDefaultState() {
+        const placements = {};
+        CHALLENGES.forEach(c => { placements[c.id] = [0, 0, 0, 0]; });
+        return {
+          playerCount: 4,
+          players: ['PLAYER 01', 'PLAYER 02', 'PLAYER 03', 'PLAYER 04'],
+          placements
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.players)) return createDefaultState();
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      /* ===================================================================
+         TOAST NOTIFICATION
+         =================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      /* ===================================================================
+         MOBILE MENU
+         =================================================================== */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+      mobileMenuBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+      navLinks.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => navLinks.classList.remove('open'));
+      });
+
+      /* ===================================================================
+         SCROLL REVEAL
+         =================================================================== */
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => revealObserver.observe(el));
+
+      /* ===================================================================
+         SCORING MATH (WITH FAIR TIE-SPLITTING)
+         =================================================================== */
+      function computeChallengePoints(challengeId) {
+        const count = state.playerCount;
+        const ptsTable = count === 3 ? POINTS_3 : POINTS_4;
+        const ranks = state.placements[challengeId] || [0, 0, 0, 0];
+        const result = [0, 0, 0, 0];
+
+        // Collect players who have a valid placement assigned (1..count)
+        const assigned = [];
+        for (let i = 0; i < count; i++) {
+          const r = Number(ranks[i]) || 0;
+          if (r >= 1 && r <= count) {
+            assigned.push({ playerIdx: i, rank: r });
+          }
+        }
+        if (assigned.length === 0) return result;
+
+        // Group by assigned rank, sorted ascending
+        const groups = {};
+        assigned.forEach(item => {
+          if (!groups[item.rank]) groups[item.rank] = [];
+          groups[item.rank].push(item.playerIdx);
+        });
+
+        const sortedRanks = Object.keys(groups).map(Number).sort((a, b) => a - b);
+        let slotCursor = 0;
+
+        sortedRanks.forEach(rankKey => {
+          const tiedPlayers = groups[rankKey];
+          const k = tiedPlayers.length;
+          let sum = 0;
+          for (let j = 0; j < k; j++) {
+            const ptsIdx = slotCursor + j;
+            if (ptsIdx < ptsTable.length) sum += ptsTable[ptsIdx];
+          }
+          const avg = Math.round((sum / k) * 10) / 10;
+          tiedPlayers.forEach(pIdx => { result[pIdx] = avg; });
+          slotCursor += k;
+        });
+
+        return result;
+      }
+
+      function formatPts(val) {
+        return Number.isInteger(val) ? String(val) : val.toFixed(1);
+      }
+
+      /* ===================================================================
+         RENDER UI (LINEUP, LEADERBOARD, MATRIX, INVITE)
+         =================================================================== */
+      function renderAll() {
+        renderLineup();
+        renderScoringToggle();
+        renderLeaderboard();
+        renderMatrix();
+        renderInvitePreview();
+      }
+
+      function renderScoringToggle() {
+        const is4 = state.playerCount === 4;
+        document.getElementById('scoreView4Btn').classList.toggle('active', is4);
+        document.getElementById('scoreView3Btn').classList.toggle('active', !is4);
+        document.getElementById('tierFourth').classList.toggle('disabled', !is4);
+        document.getElementById('mode4Btn').classList.toggle('active', is4);
+        document.getElementById('mode3Btn').classList.toggle('active', !is4);
+      }
+
+      function renderLineup() {
+        const slot4 = document.getElementById('playerSlot4');
+        slot4.classList.toggle('hidden-slot', state.playerCount === 3);
+        document.querySelectorAll('[data-player-input]').forEach(input => {
+          const idx = Number(input.getAttribute('data-player-input'));
+          if (document.activeElement !== input) {
+            input.value = state.players[idx] || `PLAYER 0${idx + 1}`;
+          }
+        });
+      }
+
+      function renderLeaderboard() {
+        const count = state.playerCount;
+        const rows = [];
+
+        for (let i = 0; i < count; i++) {
+          rows.push({
+            idx: i,
+            name: (state.players[i] || `PLAYER 0${i + 1}`).toUpperCase(),
+            games: [0, 0, 0, 0, 0],
+            total: 0
+          });
+        }
+
+        CHALLENGES.forEach(c => {
+          const pts = computeChallengePoints(c.id);
+          for (let i = 0; i < count; i++) {
+            rows[i].games[c.gameIdx] += pts[i];
+            rows[i].total += pts[i];
+          }
+        });
+
+        // Sort descending by total
+        rows.sort((a, b) => b.total - a.total);
+
+        const body = document.getElementById('standingsBody');
+        body.innerHTML = '';
+
+        let currentRank = 1;
+        rows.forEach((row, i) => {
+          if (i > 0 && Math.abs(row.total - rows[i - 1].total) > 0.01) {
+            currentRank = i + 1;
+          }
+          const tr = document.createElement('tr');
+          if (currentRank === 1 && row.total > 0) tr.className = 'rank-1';
+          else if (currentRank === 2 && row.total > 0) tr.className = 'rank-2';
+
+          const pct = Math.min(100, (row.total / 500) * 100);
+          tr.innerHTML = `
+            <td><span class="rank-pill">${currentRank}</span></td>
+            <td><span class="lb-player-name">${escapeHtml(row.name)}</span></td>
+            <td class="num">${formatPts(row.games[0])}</td>
+            <td class="num">${formatPts(row.games[1])}</td>
+            <td class="num">${formatPts(row.games[2])}</td>
+            <td class="num">${formatPts(row.games[3])}</td>
+            <td class="num">${formatPts(row.games[4])}</td>
+            <td class="num">
+              <div class="total-cell">${formatPts(row.total)}</div>
+              <div class="prog-bar" style="margin: 4px auto 0;"><div class="prog-fill" style="width: ${pct}%;"></div></div>
+            </td>
+          `;
+          body.appendChild(tr);
+        });
+      }
+
+      function renderMatrix() {
+        const count = state.playerCount;
+        const head = document.getElementById('matrixHead');
+        const body = document.getElementById('matrixBody');
+
+        let headHtml = '<tr><th>CHALLENGE</th>';
+        for (let i = 0; i < count; i++) {
+          headHtml += `<th class="num">${escapeHtml((state.players[i] || `P0${i + 1}`).toUpperCase())}</th>`;
+        }
+        headHtml += '</tr>';
+        head.innerHTML = headHtml;
+
+        body.innerHTML = '';
+        CHALLENGES.forEach(c => {
+          const pts = computeChallengePoints(c.id);
+          const tr = document.createElement('tr');
+          let html = `<td class="font-mono" style="font-size:0.78rem; color: var(--text-main);">${c.label}</td>`;
+
+          for (let i = 0; i < count; i++) {
+            const val = Number((state.placements[c.id] || [])[i]) || 0;
+            html += `<td class="num">
+              <select class="place-select" data-cid="${c.id}" data-pidx="${i}">
+                <option value="0" ${val === 0 ? 'selected' : ''}>—</option>
+                <option value="1" ${val === 1 ? 'selected' : ''}>1ST</option>
+                <option value="2" ${val === 2 ? 'selected' : ''}>2ND</option>
+                <option value="3" ${val === 3 ? 'selected' : ''}>3RD</option>
+                ${count === 4 ? `<option value="4" ${val === 4 ? 'selected' : ''}>4TH</option>` : ''}
+              </select>
+              <span class="split-pts">${val > 0 ? '+' + formatPts(pts[i]) + ' PTS' : ''}</span>
+            </td>`;
+          }
+          tr.innerHTML = html;
+          body.appendChild(tr);
+        });
+
+        body.querySelectorAll('.place-select').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const cid = e.target.getAttribute('data-cid');
+            const pidx = Number(e.target.getAttribute('data-pidx'));
+            if (!state.placements[cid]) state.placements[cid] = [0, 0, 0, 0];
+            state.placements[cid][pidx] = Number(e.target.value);
+            saveState();
+            renderLeaderboard();
+            renderMatrix();
+          });
+        });
+      }
+
+      function buildInviteMessage() {
+        const names = state.players.slice(0, state.playerCount).map(n => n.toUpperCase()).join(' vs ');
+        return `WHO IS THE BEST GAMER? // SEASON 01\n` +
+               `----------------------------------------\n` +
+               `ROSTER: ${names}\n` +
+               `FORMAT: ${state.playerCount} Players | 5 Genres | 10 Challenges | 500 Max Pts\n` +
+               `GAMES: Tetris // Formula Racing // CS 1.6 // Hold the Cheese (Hyperscrap) // Wildcard (TBA)\n` +
+               `----------------------------------------\n` +
+               `Only one gets the crown. Are you in?`;
+      }
+
+      function renderInvitePreview() {
+        document.getElementById('invitePreview').textContent = buildInviteMessage();
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[m]);
+      }
+
+      /* ===================================================================
+         EVENT LISTENERS (CONTROLS, LINEUP, COPY INVITE)
+         =================================================================== */
+      document.getElementById('scoreView4Btn').addEventListener('click', () => {
+        state.playerCount = 4; saveState(); renderAll();
+      });
+      document.getElementById('scoreView3Btn').addEventListener('click', () => {
+        state.playerCount = 3; saveState(); renderAll();
+      });
+      document.getElementById('mode4Btn').addEventListener('click', () => {
+        state.playerCount = 4; saveState(); renderAll();
+        showToast('SWITCHED TO 4-PLAYER MODE');
+      });
+      document.getElementById('mode3Btn').addEventListener('click', () => {
+        state.playerCount = 3; saveState(); renderAll();
+        showToast('SWITCHED TO 3-PLAYER MODE');
+      });
+
+      document.querySelectorAll('[data-player-input]').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const idx = Number(e.target.getAttribute('data-player-input'));
+          state.players[idx] = e.target.value.trim() || `PLAYER 0${idx + 1}`;
+          saveState();
+          renderLeaderboard();
+          renderMatrix();
+          renderInvitePreview();
+        });
+      });
+
+      document.getElementById('loadSampleBtn').addEventListener('click', () => {
+        state.playerCount = 4;
+        state.players = ['VORTEX', 'NEXUS', 'KRONOS', 'BLITZ'];
+        state.placements = {
+          '01A': [1, 2, 3, 4],
+          '01B': [2, 1, 1, 4], // Tie for 1st example
+          '02A': [3, 1, 2, 4],
+          '02B': [2, 1, 4, 3],
+          '03A': [1, 3, 2, 4],
+          '03B': [1, 2, 3, 4],
+          '04A': [4, 2, 1, 3],
+          '04B': [2, 4, 1, 3],
+          '05A': [1, 2, 3, 4],
+          '05B': [2, 1, 3, 4]
+        };
+        saveState();
+        renderAll();
+        showToast('SAMPLE SCORES LOADED (INCLUDES TIE SPLIT)');
+      });
+
+      document.getElementById('resetDataBtn').addEventListener('click', () => {
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        showToast('ALL CHAMPIONSHIP DATA RESET');
+      });
+
+      document.getElementById('playHoldTheCheeseBtn').addEventListener('click', () => {
+        showToast('HOLD THE CHEESE — LAUNCH ON HYPERSCRAP (1-4P BROWSER GAME)');
+      });
+
+      document.getElementById('copyInviteBtn').addEventListener('click', () => {
+        const text = buildInviteMessage();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('INVITATION COPIED TO CLIPBOARD');
+        } catch (e) {
+          showToast('COPY FAILED — SELECT TEXT MANUALLY');
+        }
+        document.body.removeChild(ta);
+      });
+
+      /* ===================================================================
+         HERO ANIMATED CANVAS BACKGROUND
+         =================================================================== */
+      const heroCanvas = document.getElementById('heroCanvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      let heroW = 0, heroH = 0, heroTime = 0;
+
+      function resizeHero() {
+        heroW = heroCanvas.width = heroCanvas.parentElement.clientWidth;
+        heroH = heroCanvas.height = heroCanvas.parentElement.clientHeight;
+      }
+
+      const streaks = Array.from({ length: 14 }, (_, i) => ({
+        x: Math.random() * 1400,
+        y: Math.random() * 800,
+        len: 80 + Math.random() * 160,
+        speed: 1.5 + Math.random() * 2.8,
+        color: i % 2 === 0 ? 'rgba(0, 240, 255, 0.22)' : 'rgba(184, 255, 0, 0.16)'
+      }));
+
+      function drawHero() {
+        heroTime += 0.015;
+        heroCtx.clearRect(0, 0, heroW, heroH);
+
+        // Drifting perspective grid
+        heroCtx.strokeStyle = 'rgba(60, 70, 92, 0.18)';
+        heroCtx.lineWidth = 1;
+        const gridGap = 56;
+        const offsetY = (heroTime * 28) % gridGap;
+        for (let x = 0; x <= heroW; x += gridGap) {
+          heroCtx.beginPath();
+          heroCtx.moveTo(x, 0);
+          heroCtx.lineTo(x, heroH);
+          heroCtx.stroke();
+        }
+        for (let y = offsetY; y <= heroH; y += gridGap) {
+          heroCtx.beginPath();
+          heroCtx.moveTo(0, y);
+          heroCtx.lineTo(heroW, y);
+          heroCtx.stroke();
+        }
+
+        // Laser streaks
+        streaks.forEach(s => {
+          s.x += s.speed;
+          if (s.x - s.len > heroW) {
+            s.x = -s.len;
+            s.y = Math.random() * heroH;
+          }
+          heroCtx.strokeStyle = s.color;
+          heroCtx.lineWidth = 2;
+          heroCtx.beginPath();
+          heroCtx.moveTo(s.x, s.y);
+          heroCtx.lineTo(s.x + s.len, s.y);
+          heroCtx.stroke();
+        });
+
+        requestAnimationFrame(drawHero);
+      }
+
+      /* ===================================================================
+         12-SECOND CINEMATIC ESPORTS TEASER (HTML5 CANVAS)
+         =================================================================== */
+      const teaserCanvas = document.getElementById('teaserCanvas');
+      const tCtx = teaserCanvas.getContext('2d');
+      const DURATION = 12.0;
+      let tPlaying = false;
+      let tCurrent = 0;
+      let tLastTs = 0;
+
+      const playPauseBtn = document.getElementById('teaserPlayPauseBtn');
+      const replayBtn = document.getElementById('teaserReplayBtn');
+      const scrubBar = document.getElementById('teaserScrubBar');
+      const scrubFill = document.getElementById('teaserScrubFill');
+      const timecodeEl = document.getElementById('teaserTimecode');
+      const sceneLabelEl = document.getElementById('teaserSceneLabel');
+      const fsBtn = document.getElementById('teaserFullscreenBtn');
+
+      function resizeTeaser() {
+        const rect = teaserCanvas.parentElement.getBoundingClientRect();
+        teaserCanvas.width = Math.max(640, Math.floor(rect.width));
+        teaserCanvas.height = Math.max(360, Math.floor(rect.height));
+        renderTeaserFrame(tCurrent);
+      }
+
+      function formatTime(sec) {
+        const s = Math.floor(sec);
+        return `00:${String(s).padStart(2, '0')} / 00:12`;
+      }
+
+      function updateTeaserUI() {
+        scrubFill.style.width = `${(tCurrent / DURATION) * 100}%`;
+        timecodeEl.textContent = formatTime(tCurrent);
+        playPauseBtn.textContent = tPlaying ? 'PAUSE' : 'PLAY';
+      }
+
+      function drawKineticText(ctx, text, x, y, size, color, strokeOnly) {
+        ctx.save();
+        ctx.font = `900 ${size}px Impact, "Arial Narrow", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (strokeOnly) {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 3;
+          ctx.strokeText(text, x, y);
+        } else {
+          ctx.fillStyle = color;
+          ctx.fillText(text, x, y);
+        }
+        ctx.restore();
+      }
+
+      function renderTeaserFrame(time) {
+        const w = teaserCanvas.width;
+        const h = teaserCanvas.height;
+        const sceneIdx = Math.min(5, Math.floor(time / 2));
+        const localT = (time % 2) / 2; // 0..1 inside current 2-sec scene
+
+        tCtx.fillStyle = '#050609';
+        tCtx.fillRect(0, 0, w, h);
+
+        // Background scanlines
+        tCtx.fillStyle = 'rgba(255,255,255,0.02)';
+        for (let y = 0; y < h; y += 6) tCtx.fillRect(0, y, w, 2);
+
+        if (sceneIdx === 0) {
+          sceneLabelEl.textContent = 'SCENE 01 // INTRO';
+          const scale = 0.85 + localT * 0.25;
+          tCtx.save();
+          tCtx.translate(w / 2, h / 2);
+          tCtx.scale(scale, scale);
+          drawKineticText(tCtx, '4 PLAYERS. 5 GENRES.', 0, -h * 0.08, h * 0.14, '#f5f7fa', false);
+          drawKineticText(tCtx, '10 CHALLENGES.', 0, h * 0.1, h * 0.16, '#00f0ff', false);
+          tCtx.restore();
+        } else if (sceneIdx === 1) {
+          sceneLabelEl.textContent = 'SCENE 02 // TETRIS';
+          // Falling geometric blocks
+          for (let i = 0; i < 6; i++) {
+            const bx = w * 0.2 + i * w * 0.11;
+            const by = ((localT * 1.4 + i * 0.15) % 1) * h;
+            tCtx.fillStyle = i % 2 === 0 ? 'rgba(0,240,255,0.75)' : 'rgba(184,255,0,0.75)';
+            tCtx.fillRect(bx, by - 40, w * 0.08, w * 0.04);
+          }
+          if (localT > 0.72) {
+            tCtx.fillStyle = 'rgba(184,255,0,0.22)';
+            tCtx.fillRect(0, 0, w, h);
+          }
+          drawKineticText(tCtx, '01 // TETRIS', w / 2, h / 2, h * 0.18, '#f5f7fa', false);
+        } else if (sceneIdx === 2) {
+          sceneLabelEl.textContent = 'SCENE 03 // FORMULA SIM';
+          // Perspective speed grid
+          tCtx.strokeStyle = '#00f0ff';
+          tCtx.lineWidth = 2;
+          for (let i = -4; i <= 4; i++) {
+            tCtx.beginPath();
+            tCtx.moveTo(w / 2, h * 0.35);
+            tCtx.lineTo(w / 2 + i * w * 0.22, h);
+            tCtx.stroke();
+          }
+          const speed = Math.floor(240 + localT * 92);
+          drawKineticText(tCtx, '02 // FORMULA SIM', w / 2, h * 0.44, h * 0.15, '#b8ff00', false);
+          drawKineticText(tCtx, `${speed} KM/H`, w / 2, h * 0.66, h * 0.09, '#f5f7fa', true);
+        } else if (sceneIdx === 3) {
+          sceneLabelEl.textContent = 'SCENE 04 // CS 1.6';
+          const cx = w / 2 + Math.sin(localT * 10) * w * 0.08;
+          const cy = h / 2 + Math.cos(localT * 8) * h * 0.05;
+          tCtx.strokeStyle = '#b8ff00';
+          tCtx.lineWidth = 3;
+          tCtx.beginPath(); tCtx.arc(cx, cy, h * 0.14, 0, Math.PI * 2); tCtx.stroke();
+          tCtx.beginPath();
+          tCtx.moveTo(cx - h * 0.22, cy); tCtx.lineTo(cx - h * 0.05, cy);
+          tCtx.moveTo(cx + h * 0.05, cy); tCtx.lineTo(cx + h * 0.22, cy);
+          tCtx.moveTo(cx, cy - h * 0.22); tCtx.lineTo(cx, cy - h * 0.05);
+          tCtx.moveTo(cx, cy + h * 0.05); tCtx.lineTo(cx, cy + h * 0.22);
+          tCtx.stroke();
+          drawKineticText(tCtx, '03 // CS 1.6', w / 2, h * 0.22, h * 0.12, '#00f0ff', false);
+        } else if (sceneIdx === 4) {
+          sceneLabelEl.textContent = 'SCENE 05 // HOLD THE CHEESE';
+          const px = Math.abs(Math.sin(localT * Math.PI * 3)) * w;
+          const py = Math.abs(Math.cos(localT * Math.PI * 2)) * h;
+          tCtx.strokeStyle = '#ffaa00';
+          tCtx.lineWidth = 4;
+          tCtx.beginPath(); tCtx.moveTo(0, h); tCtx.lineTo(px, py); tCtx.lineTo(w, 0); tCtx.stroke();
+          tCtx.fillStyle = '#b8ff00';
+          tCtx.beginPath(); tCtx.arc(px, py, 16, 0, Math.PI * 2); tCtx.fill();
+          drawKineticText(tCtx, '04 // HOLD THE CHEESE', w / 2, h / 2, h * 0.14, '#f5f7fa', false);
+        } else {
+          sceneLabelEl.textContent = 'SCENE 06 // ONLY ONE CROWN';
+          // Minimalist geometric trophy
+          tCtx.strokeStyle = '#b8ff00';
+          tCtx.lineWidth = 5;
+          tCtx.beginPath();
+          tCtx.moveTo(w / 2 - 42, h * 0.24);
+          tCtx.lineTo(w / 2 + 42, h * 0.24);
+          tCtx.lineTo(w / 2 + 22, h * 0.44);
+          tCtx.lineTo(w / 2 - 22, h * 0.44);
+          tCtx.closePath();
+          tCtx.stroke();
+          tCtx.fillStyle = '#00f0ff';
+          tCtx.fillRect(w / 2 - 30, h * 0.48, 60, 10);
+          drawKineticText(tCtx, 'ONLY ONE CROWN', w / 2, h * 0.65, h * 0.15, '#f5f7fa', false);
+          drawKineticText(tCtx, 'SEASON 01', w / 2, h * 0.81, h * 0.09, '#00f0ff', false);
+        }
+
+        // Transition flash
+        if (localT < 0.08) {
+          tCtx.fillStyle = `rgba(0, 240, 255, ${(0.08 - localT) * 4})`;
+          tCtx.fillRect(0, 0, w, h);
+        }
+      }
+
+      function teaserLoop(ts) {
+        if (!tPlaying) return;
+        if (!tLastTs) tLastTs = ts;
+        const dt = (ts - tLastTs) / 1000;
+        tLastTs = ts;
+        tCurrent += dt;
+        if (tCurrent >= DURATION) {
+          tCurrent = DURATION;
+          tPlaying = false;
+        }
+        renderTeaserFrame(tCurrent);
+        updateTeaserUI();
+        if (tPlaying) requestAnimationFrame(teaserLoop);
+      }
+
+      function toggleTeaserPlay() {
+        if (tCurrent >= DURATION) tCurrent = 0;
+        tPlaying = !tPlaying;
+        tLastTs = 0;
+        updateTeaserUI();
+        if (tPlaying) requestAnimationFrame(teaserLoop);
+      }
+
+      playPauseBtn.addEventListener('click', toggleTeaserPlay);
+      replayBtn.addEventListener('click', () => {
+        tCurrent = 0;
+        tPlaying = true;
+        tLastTs = 0;
+        updateTeaserUI();
+        requestAnimationFrame(teaserLoop);
+      });
+
+      scrubBar.addEventListener('click', (e) => {
+        const rect = scrubBar.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        tCurrent = ratio * DURATION;
+        renderTeaserFrame(tCurrent);
+        updateTeaserUI();
+      });
+
+      fsBtn.addEventListener('click', () => {
+        const container = document.getElementById('teaserContainer');
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (container.requestFullscreen) container.requestFullscreen();
+      });
+
+      document.getElementById('heroPlayTeaserBtn').addEventListener('click', () => {
+        document.getElementById('teaser').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          tCurrent = 0;
+          tPlaying = true;
+          tLastTs = 0;
+          updateTeaserUI();
+          requestAnimationFrame(teaserLoop);
+        }, 450);
+      });
+
+      /* ===================================================================
+         INIT
+         =================================================================== */
+      window.addEventListener('resize', () => {
+        resizeHero();
+        resizeTeaser();
+      });
+
+      window.addEventListener('load', () => {
+        resizeHero();
+        resizeTeaser();
+        renderAll();
+        drawHero();
+        renderTeaserFrame(0);
+        updateTeaserUI();
+      });
+    })();
+  </script>
+</body>
+</html>
